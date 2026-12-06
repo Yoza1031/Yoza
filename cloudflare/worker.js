@@ -75,7 +75,21 @@ export default {
   }
   const match=url.pathname.match(/^\/api\/artworks\/([a-f0-9-]+)$/i);
   if(match && request.method==="PATCH") {
-    const {title,category,description}=await request.json();
+    const row=await env.DB.prepare("SELECT object_key FROM artworks WHERE id=?").bind(match[1]).first();
+    if(!row) return json({error:"Artwork not found"},404);
+    let title,category,description,file;
+    if((request.headers.get("Content-Type")||"").includes("multipart/form-data")) {
+      const form=await request.formData();
+      title=form.get("title"); category=form.get("category"); description=form.get("description"); file=form.get("image");
+    } else ({title,category,description}=await request.json());
+    if(file instanceof File && file.size) {
+      if(!["image/png","image/jpeg","image/webp","image/gif","image/avif","image/bmp","image/tiff"].includes(file.type)) return json({error:"Unsupported image format"},415);
+      if(file.size>20*1024*1024) return json({error:"Maximum image size is 20 MB"},413);
+      const key=match[1]+"-"+safeName(file.name);
+      await env.ARTWORKS.put(key,file.stream(),{httpMetadata:{contentType:file.type}});
+      await env.ARTWORKS.delete(row.object_key);
+      await env.DB.prepare("UPDATE artworks SET object_key=?,content_type=? WHERE id=?").bind(key,file.type,match[1]).run();
+    }
     await env.DB.prepare("UPDATE artworks SET title=?,category=?,description=? WHERE id=?")
       .bind(String(title||"Untitled piece").trim(),String(category||"Illustration").trim(),String(description||"").trim(),match[1]).run();
     return json({ok:true});
