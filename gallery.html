@@ -18,7 +18,7 @@ const lightboxClose = document.getElementById('art-lightbox-close');
 let lastFocusedElement = null;
 function openArtwork(art, trigger) {
   lastFocusedElement = trigger;
-  lightboxImage.src = art.src;
+  lightboxImage.src = art.url || art.src;
   lightboxImage.alt = art.title || 'Artwork by YOZA';
   lightboxCaption.textContent = [art.title || 'Untitled piece', art.category || 'Artwork'].join(' · ');
   lightbox.hidden = false;
@@ -51,9 +51,7 @@ function renderArtworks() {
     imageWrap.addEventListener('click', () => openArtwork(art, imageWrap));
     const image = document.createElement('img');
     const rawArtworkUrl = art.url || new URL(art.src, 'https://raw.githubusercontent.com/Yoza1031/Yoza/main/').href;
-    const optimizedPreview = 'https://images.weserv.nl/?url=' + encodeURIComponent(rawArtworkUrl) + '&w=1100&q=78&output=webp';
-    image.src = optimizedPreview;
-    image.onerror = () => { if (image.src !== rawArtworkUrl) image.src = rawArtworkUrl; };
+    image.src = rawArtworkUrl;
     image.fetchPriority = 'low';
     image.alt = art.title || 'Artwork by YOZA';
     image.loading = 'lazy';
@@ -79,6 +77,6 @@ function renderArtworks() {
   loadMoreWrap.hidden = visibleCount >= artworks.length;
 }
 loadMoreButton.addEventListener('click', renderArtworks);
-async function loadCloudGallery(){if(!API||API.includes('REPLACE-WITH')){renderArtworks();return;}try{const r=await fetch(API+'/api/artworks');if(!r.ok)throw new Error('API unavailable');const d=await r.json();if(Array.isArray(d.artworks)&&d.artworks.length)artworks=legacyArtworks.concat(d.artworks.map(a=>({...a,url:API+a.url})));}catch(e){console.warn('Using legacy gallery',e);}renderArtworks();}
+async function loadCloudGallery(){if(!API||API.includes('REPLACE-WITH')){renderArtworks();return;}try{const r=await fetch(API+'/api/artworks');if(!r.ok)throw new Error('API unavailable');const d=await r.json();if(Array.isArray(d.artworks)&&d.artworks.length)artworks=legacyArtworks.concat(d.artworks.map(a=>({...a,url:API+a.url,src:API+a.url})));}catch(e){console.warn('Using legacy gallery',e);}renderArtworks();}
 loadCloudGallery();
 </script></body></html>
