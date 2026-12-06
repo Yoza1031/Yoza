@@ -45,8 +45,8 @@ async function getRepoFile(path,env) {
   const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
   return {sha:data.sha,content:new TextDecoder().decode(bytes)};
 }
-async function putRepoFile(path,content,sha,message,env) {
-  const body={message,content,branch:env.GITHUB_BRANCH||"main"};
+async function putRepoFile(path,content,sha,message,env,contentIsBase64=false) {
+  const body={message,content:contentIsBase64?content:bytesToBase64(enc.encode(content)),branch:env.GITHUB_BRANCH||"main"};
   if(sha)body.sha=sha;
   const r=await fetch(repoPath(path,env),{method:"PUT",headers:{...githubHeaders(env),"Content-Type":"application/json"},body:JSON.stringify(body)});
   if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.message||"GitHub write failed ("+r.status+")");}
@@ -119,7 +119,7 @@ export default {
       if(!imageTypes.includes(file.type))return json({error:"Use PNG, JPG, WebP, GIF or AVIF"},415,origin);
       if(file.size>10*1024*1024)return json({error:"Maximum image size is 10 MB"},413,origin);
       const id=crypto.randomUUID(),imagePath="uploads/"+id+"-"+safeName(file.name);
-      const upload=await putRepoFile(imagePath,bytesToBase64(new Uint8Array(await file.arrayBuffer())),null,"Add artwork image: "+safeName(file.name),env);
+      const upload=await putRepoFile(imagePath,bytesToBase64(new Uint8Array(await file.arrayBuffer())),null,"Add artwork image: "+safeName(file.name),env,true);
       const {artworks,sha}=await readArtworks(env);
       const item={id,title:String(form.get("title")||"Untitled piece").trim().slice(0,120),category:String(form.get("category")||"Illustration").trim().slice(0,80),description:String(form.get("description")||"").trim().slice(0,500),image:imagePath,created_at:new Date().toISOString()};
       try {await saveArtworks([item,...artworks],sha,"Add artwork: "+item.title,env);}
@@ -140,7 +140,7 @@ export default {
         if(!imageTypes.includes(file.type))return json({error:"Use PNG, JPG, WebP, GIF or AVIF"},415,origin);
         if(file.size>10*1024*1024)return json({error:"Maximum image size is 10 MB"},413,origin);
         newImage="uploads/"+match[1]+"-"+crypto.randomUUID()+"-"+safeName(file.name);
-        await putRepoFile(newImage,bytesToBase64(new Uint8Array(await file.arrayBuffer())),null,"Replace artwork image",env);
+        await putRepoFile(newImage,bytesToBase64(new Uint8Array(await file.arrayBuffer())),null,"Replace artwork image",env,true);
       }
       artworks[index]={...old,title:String(title||"Untitled piece").trim().slice(0,120),category:String(category||"Illustration").trim().slice(0,80),description:String(description||"").trim().slice(0,500),...(newImage?{image:newImage}:{})};
       await saveArtworks(artworks,sha,"Update artwork: "+artworks[index].title,env);
