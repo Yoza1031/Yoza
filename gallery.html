@@ -79,6 +79,6 @@ function renderArtworks() {
   loadMoreWrap.hidden = visibleCount >= artworks.length;
 }
 loadMoreButton.addEventListener('click', renderArtworks);
-async function loadCloudGallery(){if(!API||API.includes('REPLACE-WITH')){renderArtworks();return;}try{const r=await fetch(API+'/api/artworks');if(!r.ok)throw new Error('API unavailable');const d=await r.json();if(Array.isArray(d.artworks)&&d.artworks.length)artworks=d.artworks.map(a=>({...a,url:API+a.url}));}catch(e){console.warn('Using legacy gallery',e);}renderArtworks();}
+async function loadCloudGallery(){if(!API||API.includes('REPLACE-WITH')){renderArtworks();return;}try{const r=await fetch(API+'/api/artworks');if(!r.ok)throw new Error('API unavailable');const d=await r.json();if(Array.isArray(d.artworks)&&d.artworks.length)artworks=legacyArtworks.concat(d.artworks.map(a=>({...a,url:API+a.url})));}catch(e){console.warn('Using legacy gallery',e);}renderArtworks();}
 loadCloudGallery();
 </script></body></html>
