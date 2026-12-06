@@ -117,7 +117,7 @@ export default {
       const form=await request.formData(),file=form.get("image");
       if(!(file instanceof File)||!file.size)return json({error:"Choose an image first"},400,origin);
       if(!imageTypes.includes(file.type))return json({error:"Use PNG, JPG, WebP, GIF or AVIF"},415,origin);
-      if(file.size>8*1024*1024)return json({error:"Maximum image size is 8 MB"},413,origin);
+      if(file.size>10*1024*1024)return json({error:"Maximum image size is 10 MB"},413,origin);
       const id=crypto.randomUUID(),imagePath="uploads/"+id+"-"+safeName(file.name);
       const upload=await putRepoFile(imagePath,bytesToBase64(new Uint8Array(await file.arrayBuffer())),null,"Add artwork image: "+safeName(file.name),env);
       const {artworks,sha}=await readArtworks(env);
@@ -138,7 +138,7 @@ export default {
       let newImage=null;
       if(file instanceof File&&file.size) {
         if(!imageTypes.includes(file.type))return json({error:"Use PNG, JPG, WebP, GIF or AVIF"},415,origin);
-        if(file.size>8*1024*1024)return json({error:"Maximum image size is 8 MB"},413,origin);
+        if(file.size>10*1024*1024)return json({error:"Maximum image size is 10 MB"},413,origin);
         newImage="uploads/"+match[1]+"-"+crypto.randomUUID()+"-"+safeName(file.name);
         await putRepoFile(newImage,bytesToBase64(new Uint8Array(await file.arrayBuffer())),null,"Replace artwork image",env);
       }
