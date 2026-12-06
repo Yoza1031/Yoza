@@ -2,11 +2,7 @@ name = "yoza-art-api"
 main = "worker.js"
 compatibility_date = "2026-12-06"
 
-[[r2_buckets]]
-binding = "ARTWORKS"
-bucket_name = "yoza-artworks"
-
-[[d1_databases]]
-binding = "DB"
-database_name = "yoza-gallery"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+[vars]
+GITHUB_REPO = "Yoza1031/Yoza"
+GITHUB_BRANCH = "main"
+# Set ADMIN_ORIGIN in the Cloudflare Worker dashboard after deploying the admin Pages site.
