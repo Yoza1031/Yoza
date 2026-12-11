@@ -1,6 +1,14 @@
 {
   "artworks": [
     {
+      "id": "a3cb5c47-eec5-43d2-8ff0-eb40316d1730",
+      "title": "Marloo and the Sea",
+      "category": "Illustration",
+      "description": "Took alot of time and some inspiration...... Well Marloo and the sea",
+      "image": "uploads/a3cb5c47-eec5-43d2-8ff0-eb40316d1730-Marlo-in-the-sea-.jpg",
+      "created_at": "2026-12-11T11:47:51.853Z"
+    },
+    {
       "id": "75c5ce21-f33c-40a3-a250-1a6e0952fab6",
       "title": "Merry Christmas Marlo",
       "category": "Illustration",
