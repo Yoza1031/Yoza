@@ -960,3 +960,20 @@ footer{border-color:#3b2020!important}
 .gallery-meta span {
   text-shadow: 0 1px 3px rgba(0,0,0,.55);
 }
+
+
+/* Gallery labels — high contrast on the dark crimson theme */
+.gallery-card .gallery-meta {
+  color: #fff7f7 !important;
+  opacity: 1 !important;
+}
+.gallery-card .gallery-meta > strong {
+  color: #fff7f7 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+.gallery-card .gallery-meta > span {
+  color: #ff8a8a !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
