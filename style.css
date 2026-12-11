@@ -937,3 +937,26 @@ body:after{background:linear-gradient(145deg,rgba(0,0,0,.68),rgba(30,0,0,.36),rg
 footer{border-color:#3b2020!important}
 ::selection{background:#830000;color:#fff}
 @media(max-width:760px){.links{background:#0b0909!important;border-color:#492323!important}}
+
+
+/* Gallery text contrast — keep artwork titles and categories readable on dark cards */
+.gallery-meta,
+.gallery-meta strong,
+.gallery-meta span {
+  color: #f7eeee !important;
+  opacity: 1 !important;
+}
+.gallery-meta strong {
+  font-weight: 700 !important;
+}
+.gallery-meta span {
+  color: #ff7777 !important;
+  font-weight: 600 !important;
+}
+.gallery-meta span:last-child {
+  color: #ff7777 !important;
+}
+.gallery-meta strong,
+.gallery-meta span {
+  text-shadow: 0 1px 3px rgba(0,0,0,.55);
+}
