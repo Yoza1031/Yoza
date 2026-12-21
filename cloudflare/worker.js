@@ -11,7 +11,7 @@ const json = (data, status=200, origin=PUBLIC_ORIGIN) => new Response(JSON.strin
     "Cache-Control": "no-store"
   }
 });
-const b64u = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/=/g,"").replace(/\\+/g,"-").replace(/\\//g,"_");
+const b64u = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_");
 const unb64u = value => Uint8Array.from(atob(value.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((value.length+3)%4)),c=>c.charCodeAt(0));
 async function sign(payload, secret) {
   const head=b64u(enc.encode(JSON.stringify({alg:"HS256",typ:"JWT"})));
@@ -36,7 +36,7 @@ async function getRepoFile(path,env) {
   const r=await fetch(repoPath(path,env)+"?ref="+encodeURIComponent(env.GITHUB_BRANCH||"main"),{headers:githubHeaders(env)});
   if(r.status===404)return null;
   if(!r.ok)throw new Error("GitHub read failed ("+r.status+")");
-  const data=await r.json(),raw=atob((data.content||"").replace(/\\s/g,""));
+  const data=await r.json(),raw=atob((data.content||"").replace(/\s/g,""));
   const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
   return {sha:data.sha,content:new TextDecoder().decode(bytes)};
 }
@@ -60,7 +60,7 @@ async function readArtworks(env) {
 async function saveArtworks(artworks,sha,message,env) { return putRepoFile("data/artworks.json",JSON.stringify({artworks},null,2)+"\\n",sha,message,env); }
 function safeName(name) { return (name||"artwork").normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/^-+|-+$/g,"").slice(0,70)||"artwork"; }
 function bytesToBase64(bytes) { let binary="";for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary); }
-async function requireAuth(request,env) { const token=(request.headers.get("Authorization")||"").replace(/^Bearer\\s+/i,"");return !!token&&!!env.JWT_SECRET&&await verify(token,env.JWT_SECRET); }
+async function requireAuth(request,env) { const token=(request.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"");return !!token&&!!env.JWT_SECRET&&await verify(token,env.JWT_SECRET); }
 const imageTypes=["image/png","image/jpeg","image/webp","image/gif","image/avif"];
 export default {
  async fetch(request,env) {
@@ -109,7 +109,7 @@ export default {
       catch(e){await deleteRepoFile(imagePath,"Remove orphaned artwork upload",env).catch(()=>{});throw e;}
       return json({ok:true,id},201,origin);
     }
-    const match=url.pathname.match(/^\\/api\\/artworks\\/([a-f0-9-]+)$/i);
+    const match=url.pathname.match(/^\/api\/artworks\/([a-f0-9-]+)$/i);
     if(match&&request.method==="PATCH") {
       const {artworks,sha}=await readArtworks(env),index=artworks.findIndex(a=>a.id===match[1]);
       if(index<0)return json({error:"Artwork not found"},404,origin);
