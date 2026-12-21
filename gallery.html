@@ -50,7 +50,7 @@ function renderArtworks(){
   imageWrap.addEventListener('click',()=>openArtwork(art,imageWrap));
   const image=document.createElement('img');
   image.src=imageUrl(art);image.alt=art.title||'Artwork by YOZA';
-  image.loading='lazy';image.decoding='async';image.fetchPriority='low';
+  image.loading=index<3?'eager':'lazy';image.decoding='async';image.fetchPriority=index<2?'high':'low';
   image.addEventListener('load',()=>{if(image.naturalWidth>image.naturalHeight*1.45)card.classList.add('gallery-card--landscape')},{once:true});
   imageWrap.appendChild(image);
   const meta=document.createElement('div');meta.className='gallery-meta';
