@@ -37,7 +37,7 @@ lightboxClose.addEventListener('click',closeArtwork);
 lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeArtwork()});
 document.addEventListener('keydown',event=>{if(!lightbox.hidden&&event.key==='Escape')closeArtwork()});
 function imageUrl(art){
- if(art.url)return art.url;
+ if(art.thumbnailUrl)return art.thumbnailUrl;if(art.url)return art.url;
  const raw=new URL(art.src,'https://raw.githubusercontent.com/Yoza1031/Yoza/main/').href;
  return API?API+'/media/'+encodeURIComponent(art.src)+'?width=760&quality=78':raw;
 }
@@ -50,7 +50,7 @@ function renderArtworks(){
   imageWrap.addEventListener('click',()=>openArtwork(art,imageWrap));
   const image=document.createElement('img');
   image.src=imageUrl(art);image.alt=art.title||'Artwork by YOZA';
-  image.loading=index<3?'eager':'lazy';image.decoding='async';image.fetchPriority=index<2?'high':'low';
+  image.loading=index===0?'eager':'lazy';image.decoding='async';image.fetchPriority=index===0?'high':'low';image.sizes='(max-width: 760px) 50vw, 33vw';
   image.addEventListener('load',()=>{if(image.naturalWidth>image.naturalHeight*1.45)card.classList.add('gallery-card--landscape')},{once:true});
   imageWrap.appendChild(image);
   const meta=document.createElement('div');meta.className='gallery-meta';
@@ -73,7 +73,7 @@ async function loadCloudGallery(){
     const base=API+item.url;
     return {...item,url:base+'?width=760&quality=78',fullUrl:base+'?width=1800&quality=88'};
    });
-   artworks=legacyArtworks.concat(cloudArt);
+   artworks=cloudArt.concat(legacyArtworks);
   }
  }catch(error){console.warn('Using local gallery artwork',error)}
  renderArtworks();
