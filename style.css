@@ -983,3 +983,32 @@ footer{border-color:#3b2020!important}
 .gallery-image{overflow:hidden;aspect-ratio:4/5;}
 .gallery-image img{width:100%;height:100%;object-fit:cover;}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Gallery image framing: use each artwork's real proportions, with minimal frame spacing. */
+.gallery-card{
+  padding:6px!important;
+}
+.gallery-image,
+.gallery-card:nth-child(3n+2) .gallery-image{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+  border:0!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+.gallery-image img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:720px;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+.gallery-image-button{
+  line-height:0!important;
+}
