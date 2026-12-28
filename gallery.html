@@ -21,7 +21,7 @@ const lightboxClose=document.getElementById('art-lightbox-close');
 let lastFocusedElement=null;
 function openArtwork(art,trigger){
  lastFocusedElement=trigger;
- lightboxImage.src=art.fullUrl||art.url||art.src;
+ lightboxImage.src=art.fullUrl||art.url||imageUrl(art);
  lightboxImage.alt=art.title||'Artwork by YOZA';
  lightboxCaption.textContent=[art.title||'Untitled piece',art.category||'Artwork'].join(' · ');
  lightbox.hidden=false;lightbox.setAttribute('aria-hidden','false');
@@ -37,9 +37,11 @@ lightboxClose.addEventListener('click',closeArtwork);
 lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeArtwork()});
 document.addEventListener('keydown',event=>{if(!lightbox.hidden&&event.key==='Escape')closeArtwork()});
 function imageUrl(art){
- if(art.thumbnailUrl)return art.thumbnailUrl;if(art.url)return art.url;
- const raw=new URL(art.src,'https://raw.githubusercontent.com/Yoza1031/Yoza/main/').href;
- return API?API+'/media/'+encodeURIComponent(art.src)+'?width=760&quality=78':raw;
+ if(art.thumbnailUrl)return art.thumbnailUrl;
+ if(art.url)return art.url;
+ // Legacy artworks live directly in GitHub, not in the admin uploads list.
+ // Load them from GitHub's raw CDN instead of routing through the Worker.
+ return new URL(art.src,'https://raw.githubusercontent.com/Yoza1031/Yoza/main/').href;
 }
 function renderArtworks(){
  const nextBatch=artworks.slice(visibleCount,visibleCount+pageSize);
