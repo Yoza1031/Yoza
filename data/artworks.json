@@ -1,6 +1,14 @@
 {
   "artworks": [
     {
+      "id": "badd1ad9-e417-4fde-9b74-c64bc7a72d76",
+      "title": "Arion on platform",
+      "category": "Illustration",
+      "description": "",
+      "image": "uploads/badd1ad9-e417-4fde-9b74-c64bc7a72d76-arion-1-comfirmed-SIGN.jpg",
+      "created_at": "2026-12-28T11:57:38.130Z"
+    },
+    {
       "id": "a3cb5c47-eec5-43d2-8ff0-eb40316d1730",
       "title": "Marloo and the Sea",
       "category": "Illustration",
