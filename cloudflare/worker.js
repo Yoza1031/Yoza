@@ -75,7 +75,7 @@ export default {
     return json({token,expiresIn:43200},200,origin);
   }
   if(url.pathname==="/api/artworks"&&request.method==="GET") {
-    try{const {artworks}=await readArtworks(env);return json({artworks:artworks.map(a=>({...a,url:"/media/"+encodeURIComponent(a.image)}))},200,origin);}
+    try{const {artworks}=await readArtworks(env);const response=json({artworks:artworks.map(a=>({...a,url:"/media/"+encodeURIComponent(a.image)}))},200,origin);response.headers.set("Cache-Control","public, max-age=60, stale-while-revalidate=300");return response;}
     catch(e){return json({error:e.message},500,origin);}
   }
   if(url.pathname.startsWith("/media/")&&request.method==="GET") {
