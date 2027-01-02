@@ -1,0 +1,14 @@
+name = "yoza-instagram-replies"
+main = "worker.js"
+compatibility_date = "2026-12-06"
+
+[[kv_namespaces]]
+binding = "COMMENTS_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Configure these as Worker secrets in the Cloudflare dashboard:
+# META_APP_SECRET
+# META_VERIFY_TOKEN
+# IG_ACCESS_TOKEN
+# IG_USER_ID
+# GRAPH_API_VERSION
